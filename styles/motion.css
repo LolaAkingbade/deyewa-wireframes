@@ -1,0 +1,335 @@
+/* =====================================================================
+   Deyewa — micro-interactions & motion
+   Keyframes, transitions, button states, skeleton loaders, route swaps.
+   Respects prefers-reduced-motion and a --motion-scale custom prop
+   (controlled from the Tweaks panel: 0 = none, 1 = default, 1.5 = lush).
+   ===================================================================== */
+
+:root {
+  --motion-scale: 1;
+  --tweak-radius-card: 14px;
+  --tweak-radius-pill: 999px;
+  --tweak-density: 1;            /* multiplier on vertical padding */
+  --tweak-font-scale: 1;         /* multiplies content font sizes (typography) */
+  --tweak-accent: var(--crab-500);
+  --tweak-accent-hover: var(--crab-600);
+  --tweak-accent-50: var(--crab-50);
+  --tweak-accent-100: var(--crab-100);
+  --tweak-accent-200: var(--crab-200);
+  --tweak-accent-600: var(--crab-600);
+  --tweak-accent-700: var(--crab-700);
+}
+
+/* ---------- Apply tweakable accent to existing classes ---------- */
+.hifi .text-crab          { color: var(--tweak-accent-600) !important; }
+.hifi .surface-accent     { background: var(--tweak-accent) !important; }
+.hifi .btn-accent         { background: var(--tweak-accent); }
+.hifi .btn-accent:hover   { background: var(--tweak-accent-hover); }
+.hifi .top-badge          { background: var(--tweak-accent); }
+.hifi .chp.on-accent      { background: var(--tweak-accent); border-color: var(--tweak-accent); }
+.hifi .step-bar.on        { background: var(--tweak-accent); }
+.hifi .batt-dot.on.high   { background: var(--tweak-accent); }
+.hifi .h-tabbar .h-tab.active { color: var(--tweak-accent-600); }
+.hifi .hifi-card .head .num { color: var(--tweak-accent-600); background: var(--tweak-accent-50); border-color: var(--tweak-accent-100); }
+.hifi-section-intro .eyebrow { color: var(--tweak-accent-600); }
+.hifi .t-eyebrow:not(.on-dark) { color: var(--tweak-accent-600); }
+
+/* ---------- Tweakable radius / density ---------- */
+.hifi .tw-card-radius { border-radius: var(--tweak-radius-card) !important; }
+
+.hifi .tw-density-pad-3 { padding: calc(12px * var(--tweak-density)) 12px; }
+.hifi .tw-density-pad-4 { padding: calc(16px * var(--tweak-density)) 16px; }
+.hifi .tw-density-py-4  { padding-top: calc(16px * var(--tweak-density)); padding-bottom: calc(16px * var(--tweak-density)); }
+.hifi .tw-density-row-gap { gap: calc(14px * var(--tweak-density)); }
+
+/* ---------- Header style variants (chesapeake / accent / paper) ---------- */
+.hifi[data-header="accent"] .tw-hero {
+  background: var(--tweak-accent) !important;
+}
+.hifi[data-header="paper"] .tw-hero {
+  background: var(--sand-50) !important;
+  color: var(--fg-1) !important;
+  border-bottom: 1px solid var(--sand-200);
+}
+.hifi[data-header="paper"] .tw-hero .t-eyebrow.on-dark { color: var(--tweak-accent-600) !important; }
+.hifi[data-header="paper"] .tw-hero-title { color: var(--chesapeake-800) !important; }
+.hifi[data-header="paper"] .tw-hero .btn-on-dark-outline {
+  background: #fff; color: var(--chesapeake-700); border-color: var(--sand-300);
+}
+.hifi[data-header="paper"] .tw-hero .chp.on-dark {
+  background: #fff; color: var(--chesapeake-700); border-color: var(--sand-300);
+}
+
+/* ---------- Notch styles ---------- */
+.h-phone[data-notch="hidden"] .h-phone-notch { display: none; }
+.h-phone[data-notch="bar"] .h-phone-notch {
+  width: 140px; height: 22px; top: 8px; border-radius: 6px;
+}
+.h-phone[data-notch="dot"] .h-phone-notch {
+  width: 10px; height: 10px; top: 16px; left: auto; right: 32px; transform: none;
+  border-radius: 999px; background: #1d1d1d;
+}
+
+/* =====================================================================
+   ROUTE TRANSITIONS
+   ===================================================================== */
+@keyframes h-route-in {
+  0%   { opacity: 0; transform: translateY(calc(8px * var(--motion-scale))); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes h-route-in-slide {
+  0%   { opacity: 0; transform: translateX(calc(20px * var(--motion-scale))); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes h-route-in-fade {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes h-route-in-scale {
+  0%   { opacity: 0; transform: scale(0.985); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.h-route {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  animation-duration: calc(280ms * var(--motion-scale));
+  animation-timing-function: cubic-bezier(.2,.7,.2,1);
+  animation-fill-mode: both;
+}
+.h-route[data-anim="up"]    { animation-name: h-route-in; }
+.h-route[data-anim="slide"] { animation-name: h-route-in-slide; }
+.h-route[data-anim="fade"]  { animation-name: h-route-in-fade; }
+.h-route[data-anim="scale"] { animation-name: h-route-in-scale; }
+
+/* =====================================================================
+   BUTTON STATES — press, ripple, focus ring
+   ===================================================================== */
+.hifi .btn {
+  position: relative;
+  overflow: hidden;
+  transform-origin: center;
+  transition:
+    background 160ms var(--ease),
+    color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    box-shadow 160ms var(--ease),
+    transform 120ms cubic-bezier(.2,.6,.2,1);
+}
+.hifi .btn:hover { transform: translateY(calc(-1px * var(--motion-scale))); }
+.hifi .btn:active {
+  transform: translateY(calc(1px * var(--motion-scale))) scale(calc(1 - 0.01 * var(--motion-scale)));
+  transition-duration: 80ms;
+}
+.hifi .btn-primary:hover  { box-shadow: 0 6px 16px -6px rgba(31,78,95,0.45); }
+.hifi .btn-accent:hover   { box-shadow: 0 6px 16px -6px rgba(224,104,65,0.55); }
+
+.hifi .btn:focus-visible,
+.hifi .h-field:focus-visible,
+.hifi .chp:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sand-50), 0 0 0 4px var(--tweak-accent);
+}
+
+/* Ripple — tap target overlay */
+.hifi .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%),
+    rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 360ms var(--ease);
+}
+.hifi .btn-outline::after,
+.hifi .btn-ghost::after {
+  background: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%),
+    rgba(31,78,95,0.20) 0%, rgba(31,78,95,0) 50%);
+}
+.hifi .btn.is-rippling::after { opacity: 1; transition: opacity 0ms; }
+
+/* =====================================================================
+   CHIP — press + select
+   ===================================================================== */
+.hifi .chp {
+  transition:
+    background 140ms var(--ease),
+    color 140ms var(--ease),
+    border-color 140ms var(--ease),
+    transform 100ms var(--ease);
+}
+.hifi .chp:active { transform: scale(calc(1 - 0.03 * var(--motion-scale))); }
+.hifi .chp.on, .hifi .chp.on-accent {
+  animation: h-chip-pop calc(280ms * var(--motion-scale)) var(--ease);
+}
+@keyframes h-chip-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(calc(1 + 0.06 * var(--motion-scale))); }
+  100% { transform: scale(1); }
+}
+
+/* =====================================================================
+   CARD TAP — refined hover/active for the prototype
+   ===================================================================== */
+.hifi .h-card-tap {
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.hifi .h-card-tap:hover {
+  transform: translateY(calc(-2px * var(--motion-scale)));
+  box-shadow: 0 14px 28px -16px rgba(28,25,23,0.20), 0 4px 8px -4px rgba(28,25,23,0.10);
+}
+.hifi .h-card-tap:active {
+  transform: translateY(0) scale(calc(1 - 0.01 * var(--motion-scale)));
+  transition-duration: 80ms;
+}
+
+/* =====================================================================
+   HEART POP (saved toggle)
+   ===================================================================== */
+@keyframes h-heart-pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(calc(1 + 0.45 * var(--motion-scale))); }
+  60%  { transform: scale(calc(1 - 0.05 * var(--motion-scale))); }
+  100% { transform: scale(1); }
+}
+@keyframes h-heart-burst {
+  0%   { opacity: 0.7; transform: scale(0.6); }
+  60%  { opacity: 0.4; }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+.h-heart-wrap { position: relative; display: inline-flex; }
+.h-heart-wrap.is-popping > svg { animation: h-heart-pop calc(420ms * var(--motion-scale)) var(--ease); }
+.h-heart-wrap .h-heart-burst {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(224,104,65,0.55) 0%, rgba(224,104,65,0) 60%);
+  pointer-events: none;
+  opacity: 0;
+}
+.h-heart-wrap.is-popping .h-heart-burst {
+  animation: h-heart-burst calc(560ms * var(--motion-scale)) var(--ease);
+}
+
+/* =====================================================================
+   SKELETON LOADER — shimmer
+   ===================================================================== */
+@keyframes h-skel-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.h-skel {
+  background-color: var(--sand-200);
+  background-image: linear-gradient(
+    90deg,
+    rgba(196,183,157,0) 0%,
+    rgba(253,247,241,0.55) 50%,
+    rgba(196,183,157,0) 100%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  background-position: -200% 0;
+  border-radius: 8px;
+  animation: h-skel-shimmer calc(1400ms * var(--motion-scale)) linear infinite;
+  display: block;
+}
+.h-skel.dark {
+  background-color: rgba(255,255,255,0.10);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.18) 50%,
+    rgba(255,255,255,0) 100%);
+}
+
+/* =====================================================================
+   TOAST — slides up from bottom over the bottom bar
+   ===================================================================== */
+@keyframes h-toast-up {
+  0%   { opacity: 0; transform: translate(-50%, 12px); }
+  10%  { opacity: 1; transform: translate(-50%, 0); }
+  85%  { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -4px); }
+}
+.h-toast-bottom {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--chesapeake-700);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 10px 24px -10px rgba(28,25,23,0.4);
+  z-index: 50;
+  animation: h-toast-up calc(2200ms * var(--motion-scale)) var(--ease) forwards;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.h-toast-bottom.is-accent { background: var(--tweak-accent); }
+
+/* =====================================================================
+   COUNT-UP / NUMBER FLIP for the Day-of "leave by 9:42"
+   ===================================================================== */
+@keyframes h-num-pulse {
+  0%   { letter-spacing: -0.03em; }
+  50%  { letter-spacing: -0.025em; }
+  100% { letter-spacing: -0.03em; }
+}
+.h-num-pulse { animation: h-num-pulse calc(2400ms * var(--motion-scale)) var(--ease) infinite; }
+
+/* =====================================================================
+   PULSE DOT (notification badge / live indicator)
+   ===================================================================== */
+@keyframes h-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224,104,65,0.55); }
+  50%      { box-shadow: 0 0 0 calc(6px * var(--motion-scale)) rgba(224,104,65,0); }
+}
+.h-dot-pulse { animation: h-dot-pulse calc(1800ms * var(--motion-scale)) var(--ease) infinite; }
+
+/* =====================================================================
+   SHEET (bottom modal) — already exists hifi-fade-in; add slide-up
+   ===================================================================== */
+@keyframes h-sheet-up {
+  0%   { transform: translateY(100%); }
+  100% { transform: translateY(0); }
+}
+@keyframes h-scrim-in {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+.h-sheet-scrim {
+  animation: h-scrim-in calc(220ms * var(--motion-scale)) var(--ease);
+}
+.h-sheet-body {
+  animation: h-sheet-up calc(320ms * var(--motion-scale)) cubic-bezier(.2,.7,.2,1);
+}
+
+/* =====================================================================
+   STEP BAR fill animation (onboarding progress)
+   ===================================================================== */
+.hifi .step-bar { transition: background 320ms var(--ease); }
+
+/* =====================================================================
+   CHECKBOX (Day-of pack list) — pop check
+   ===================================================================== */
+@keyframes h-check-stroke {
+  0%   { stroke-dashoffset: 18; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* =====================================================================
+   REDUCED MOTION — respect user setting
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-scale: 0.001; }
+  .h-route, .h-skel, .h-num-pulse, .h-dot-pulse,
+  .h-sheet-scrim, .h-sheet-body { animation-duration: 1ms !important; }
+  .hifi .btn:hover, .hifi .h-card-tap:hover { transform: none !important; }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="24" fill="#FBF7F1"></rect>
+  <circle cx="60" cy="60" r="36" fill="none" stroke="#1F4E5F" stroke-width="2"></circle>
+  <circle cx="60" cy="60" r="28" fill="none" stroke="#1F4E5F" stroke-width="1" opacity="0.4"></circle>
+  <path d="M60 30 L66 60 L60 90 L54 60 Z" fill="#E06841"></path>
+  <path d="M30 60 L60 54 L90 60 L60 66 Z" fill="#1F4E5F"></path>
+  <circle cx="60" cy="60" r="4" fill="#FBF7F1" stroke="#1F4E5F" stroke-width="2"></circle>
+  <text x="60" y="22" text-anchor="middle" font-family="Geist Mono, monospace" font-size="8" fill="#1F4E5F" font-weight="500">N</text>
+</svg>
